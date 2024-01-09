@@ -2,7 +2,9 @@ We are using [Room](https://developer.android.com/training/data-storage/room/) t
 
 # Local source of truth
 
-We use our database as a local source of truth.  Any editable information should be saved to the database.  The UI should observe the database to get it's state.  This way, when state changes on one screen, it will change everywhere.  For example, say you go to screen B from screen A.  Both screen A and B display a status.  The user favorites a status on screen B, then returns to screen A.  The status on screen A shows as favorited now because it's observer state from the database, which was changed on screen B.
+We use our database as a local source of truth.  Any editable information should be saved to the database.  The UI should observe the database to get it's state.  This way, when state changes on one screen, it will change everywhere.  
+
+For example, say you have two screens, screen A and screen B.  Both screen A and B display a status.  The user favorites a status on screen B, then returns to screen A.  The status on screen A shows as favorited now because it's observer state from the database, which was changed on screen B.
 
 # Collections
 
