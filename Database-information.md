@@ -1,0 +1,14 @@
+We are using [Room](https://developer.android.com/training/data-storage/room/) to manage our client side database.
+
+# Local source of truth
+
+We use our database as a local source of truth.  And editable information should be saved to the database.  The UI should observe the database to get it's state.  This way, when state changes on one screen, it will change everywhere.  For example, say you go to screen B from screen A.  Both screen A and B display a status.  The user favorites a status on screen B, then returns to screen A.  The status on screen A shows as favorited now because it's observer state from the database, which was changed on screen B.
+
+# Collections
+
+Many places in the app use collections of different entities.  For each different type of collection, a table should be created that references the main entity through a [relationship](https://developer.android.com/training/data-storage/room/relationships).  All relationships should also have attached [foreign keys](https://developer.android.com/reference/androidx/room/ForeignKey).
+
+# Scheduled deletions
+
+We are using [Work Manager](https://developer.android.com/topic/libraries/architecture/workmanager/) to periodically delete old database entries to keep the database from growing too large.  It is important to consider this when creating a new table.  It may be required to update a query that handles deletion when adding a new table to make sure entries from that table are not deleted through the use of foreign keys.
+TODO: add links to examples
