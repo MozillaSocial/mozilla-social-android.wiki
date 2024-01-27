@@ -1,5 +1,3 @@
-# Secrets
-
 ## Dependencies
 Secret encryption uses `gpg` so you'll need that available on your command line.
 * On macos you can install using Homebrew: `brew install gnupg`.
