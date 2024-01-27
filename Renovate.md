@@ -1,5 +1,3 @@
-# Renovate
-
 We're using the Renovate bot, based on a common Pocket configuration: https://github.com/Pocket/renovate-config
 
 ## Configuration customizations
