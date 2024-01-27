@@ -1,4 +1,3 @@
-# Ruby
 Some tools we're using—for example Fastlane—depend on Ruby. They are primarily meant to run on CI, but you can run them locally if you want or need to. We're using rbenv to setup Ruby environment.
 
 ## FAQs
