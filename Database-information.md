@@ -1,3 +1,5 @@
+This page is a minimal guide that contains the need to know information about our database.
+
 We are using [Room](https://developer.android.com/training/data-storage/room/) to manage our client side database.
 
 # Local source of truth
@@ -15,6 +17,10 @@ The primary entities and tables of the database are [located here](https://githu
 Many places in the app use collections of different entities.  For each different type of collection, a table should be created that references the main entity through a [relationship](https://developer.android.com/training/data-storage/room/relationships).  All relationships should also have attached [foreign keys](https://developer.android.com/reference/androidx/room/ForeignKey).
 
 You can view the collections we have in various sub-directories in [the same place the primary entities are located](https://github.com/MozillaSocial/mozilla-social-android/tree/main/core/database/src/main/java/org/mozilla/social/core/database/model/entities).
+
+# Adding Foreign Keys
+
+If you ever add a foreign key to a column that already exists, you **Must** do a destructive migration.  Otherwise, there is a chance that a foreign key exception will be thrown on startup, and crash the app.
 
 # Scheduled deletions
 
